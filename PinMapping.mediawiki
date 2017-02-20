@@ -1,0 +1,660 @@
+= Arduino Connectors =
+
+
+{|
+! Pin Label
+! colspan="1" | Arduino pin number
+! Arduino Zero
+! colspan="1" | IOTA Play
+|-
+| class="highlight-green" | IO0
+| colspan="1" | 0
+| 0 -&gt; RX
+| colspan="1" | 0 -&gt; RX
+|-
+| class="highlight-green" | IO1
+| colspan="1" | 1
+| 1 &lt;- TX
+| colspan="1" | 1 &lt;- TX
+|-
+| class="highlight-green" | IO2
+| colspan="1" | 2
+| 2
+| class="highlight-yellow" colspan="1" | 2 (RADIO RESET after soldering R57)
+|-
+| class="highlight-green" colspan="1" | IO3
+| colspan="1" | 3
+| colspan="1" | ~3
+| class="highlight-yellow" colspan="1" | RADIO INTERRUPT
+|-
+| class="highlight-green" colspan="1" | IO4
+| colspan="1" | 4
+| colspan="1" | ~4
+| colspan="1" | ~4
+|-
+| class="highlight-green" colspan="1" | IO5
+| colspan="1" | 5
+| colspan="1" | ~5
+| class="highlight-yellow" colspan="1" | ACCELEROMETER INTERRUPT
+|-
+| class="highlight-green" colspan="1" | IO6
+| colspan="1" | 6
+| colspan="1" | ~6
+| colspan="1" | ~6
+|-
+| class="highlight-green" colspan="1" | IO7
+| colspan="1" | 7
+| colspan="1" | 7
+| colspan="1" | 7
+|-
+| colspan="4" |
+|-
+| class="highlight-green" colspan="1" | IO8
+| colspan="1" | 8
+| colspan="1" | ~8
+| class="highlight-yellow" colspan="1" | RADIO NSS
+|-
+| class="highlight-green" colspan="1" | IO9
+| colspan="1" | 9
+| colspan="1" | ~9
+| colspan="1" | ~9
+|-
+| class="highlight-green" colspan="1" | IO10
+| colspan="1" | 10
+| colspan="1" | ~10
+| class="highlight-yellow" colspan="1" | ~10 (SPI1 SS)
+|-
+| class="highlight-green" colspan="1" | IO11
+| colspan="1" | 11
+| colspan="1" | ~11
+| class="highlight-yellow" colspan="1" | ~11 (SPI1 MOSI)
+|-
+| class="highlight-green" colspan="1" | IO12
+| colspan="1" | 12
+| colspan="1" | ~12
+| class="highlight-yellow" colspan="1" | ~12 (SPI1 MISO)
+|-
+| class="highlight-green" colspan="1" | IO13
+| colspan="1" | 13
+| colspan="1" | ~13 / LED
+| class="highlight-yellow" colspan="1" | ~13 (SPI1 SCK)
+|-
+| colspan="1" | GND
+| colspan="1" | -
+| colspan="1" | GND
+| colspan="1" | GND
+|-
+| class="highlight-red" colspan="1" | AREF
+| colspan="1" | 42
+| colspan="1" | AREF
+| colspan="1" | AREF
+|-
+| class="highlight-green" colspan="1" | SDA
+| colspan="1" | 20
+| colspan="1" | SDA
+| class="highlight-yellow" colspan="1" | SDA
+|-
+| class="highlight-green" colspan="1" | SCL
+| colspan="1" | 21
+| colspan="1" | SCL
+| class="highlight-yellow" colspan="1" | SCL
+|}
+
+
+
+{|
+! Pin label
+! colspan="1" | Arduino pin number
+! Arduino Zero
+! colspan="1" | IOTA Play
+|-
+| class="highlight-red" | AD5
+| colspan="1" | 14
+| A5
+| class="highlight-yellow" colspan="1" | BATTERY VOLTAGE SENSE
+|-
+| class="highlight-red" | AD4
+| colspan="1" | 15
+| A4
+| colspan="1" | A4
+|-
+| class="highlight-red" | AD3
+| colspan="1" | 16
+| A3
+| colspan="1" | A3
+|-
+| class="highlight-red" colspan="1" | AD2
+| colspan="1" | 17
+| colspan="1" | A2
+| colspan="1" | A2
+|-
+| class="highlight-red" colspan="1" | AD1
+| colspan="1" | 18
+| colspan="1" | A1
+| colspan="1" | A1
+|-
+| class="highlight-red" colspan="1" | AD0
+| colspan="1" | 19
+| colspan="1" | A0
+| colspan="1" | A0
+|-
+| colspan="4" |
+|-
+| colspan="1" | Vin
+| colspan="1" | -
+| colspan="1" | Vin (6-20V)
+| colspan="1" | Vin <span><font color="rgb(255,0,0)">(5-14V)</font></span>
+|-
+| colspan="1" | GND
+| colspan="1" | -
+| colspan="1" | GND
+| colspan="1" | GND
+|-
+| colspan="1" | GND
+| colspan="1" | -
+| colspan="1" | GND
+| colspan="1" | GND
+|-
+| colspan="1" | 5V0
+| colspan="1" | -
+| colspan="1" | 5V0
+| colspan="1" | 5V0 <span><font color="rgb(255,0,0)">(300mA)</font></span>
+|-
+| colspan="1" | 3V3
+| colspan="1" | -
+| colspan="1" | 3V3 (800mA)
+| colspan="1" | 3.3V <span><font color="rgb(255,0,0)">(200mA)</font></span>
+|-
+| class="highlight-red" colspan="1" | RESET
+| colspan="1" | -
+| colspan="1" | RESET
+| colspan="1" | RESET
+|-
+| class="highlight-green" colspan="1" | IOREF
+| colspan="1" | -
+| colspan="1" | IOREF - 3.3V
+| colspan="1" | IOREF - Switchable 3.3V
+|-
+| class="highlight-red" colspan="1" | ATTN
+| colspan="1" | (7)
+| colspan="1" |
+| colspan="1" | (7)
+|}
+
+= SPI Connector =
+
+{|
+| class="highlight-green" | '''Green '''- 3.3V (5V tolerant)
+| class="highlight-red" | '''Red''' - 3.3V only
+| class="highlight-yellow" | '''Yellow '''- Shared pins with onboard peripherals - take caution when sharing those pins with something else
+|}
+
+  
+
+{|
+! Connector pin
+! colspan="1" | Arduino pin number
+! Arduino Zero function
+! colspan="1" | IOTA Play
+|-
+| class="highlight-red" | 1
+| colspan="1" | 22
+| MISO
+| class="highlight-yellow" colspan="1" | RADIO MISO
+|-
+| class="highlight-red" | 2
+| colspan="1" | -
+| 5V0
+| colspan="1" | 5V0
+|-
+| class="highlight-red" | 3
+| colspan="1" | 23
+| MOSI
+| class="highlight-yellow" colspan="1" | RADIO MOSI
+|-
+| class="highlight-red" colspan="1" | 4
+| colspan="1" | 24
+| colspan="1" | SCK
+| class="highlight-yellow" colspan="1" | RADIO SCK
+|-
+| class="highlight-red" colspan="1" | 5
+| colspan="1" | -
+| colspan="1" | RESET
+| colspan="1" | RESET
+|-
+| class="highlight-red" colspan="1" | 6
+| colspan="1" | -
+| colspan="1" | GND
+| colspan="1" | GND
+|}
+
+  
+
+= IOTA Play specific =
+
+{|
+| class="highlight-green" | '''Green '''- 3.3V (5V tolerant)
+| class="highlight-red" | '''Red''' - 3.3V only
+| class="highlight-yellow" | '''Yellow '''- Shared pins with onboard peripherals - take caution when sharing those pins with something else
+|}
+
+  
+
+{|
+! Arduino pin number
+! Function
+|-
+| class="highlight-red" | 25
+| LED2
+|-
+| class="highlight-red" | 26
+| LED1
+|-
+| class="highlight-red" | 30
+| BUTTON SW3
+|-
+| class="highlight-red" colspan="1" | 31
+| colspan="1" | BUTTON SW5
+|-
+| class="highlight-red" colspan="1" | 38
+| colspan="1" | SUBSYSTEM POWER ENABLE
+|}
+
+
+
+= Complete PIN mapping =
+
+{|
+! Pin number
+! colspan="1" | Arduino Zero Board Pin
+! colspan="1" | CPU PIN
+! colspan="3" | IOTA Play pin function
+|-
+! colspan="1" |
+! colspan="1" | Digital Low pins
+! colspan="1" |
+! colspan="1" | Pin function (yellow - shared with onboard peripherals)
+! colspan="1" | Power domain
+! colspan="1" | Notes
+|-
+| colspan="1" | 0
+| colspan="1" | 0 -&gt; RX
+| colspan="1" | PA11
+| colspan="1" | 0 -&gt; RX
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| colspan="1" | 1
+| colspan="1" | 1 &lt;- TX
+| colspan="1" | PA10
+| colspan="1" | 1 &lt;- TX
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| colspan="1" | 2
+| colspan="1" | 2
+| colspan="1" | PA14
+| class="highlight-yellow" colspan="1" |
+2 (RADIO RESET after soldering R57)
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+To be able to use this pin as RADIO RESET solder R57
+|-
+| 3
+| colspan="1" | ~3
+| colspan="1" | PA09
+| class="highlight-yellow" colspan="1" | RADIO INTERRUPT
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" | To be able to use this pin as I/O desolder R59
+|-
+| 4
+| colspan="1" | ~4
+| colspan="1" | PA08
+| colspan="1" | ~4
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+
+|-
+| 5
+| colspan="1" | ~5
+| colspan="1" | PA15
+| class="highlight-yellow" colspan="1" | ACCELEROMETER INTERRUPT
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" | To be able to use this pin as I/O desolder R45, R42
+|-
+| colspan="1" | 6
+| colspan="1" | ~6
+| colspan="1" | PA20
+| colspan="1" | ~6
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| colspan="1" | 7
+| colspan="1" | 7
+| colspan="1" | PA21
+| colspan="1" | 7
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+! colspan="1" |
+! colspan="1" | Digital High Pins
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| 8
+| colspan="1" | ~8
+| colspan="1" | PA06
+| class="highlight-yellow" colspan="1" | RADIO_NSS
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" | To be able to use this pin as I/O desolder R58
+|-
+| 9
+| colspan="1" | ~9
+| colspan="1" | PA07
+| colspan="1" | ~9
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| 10
+| colspan="1" | ~10
+| colspan="1" | PA18
+| class="highlight-yellow" colspan="1" | ~10 (SPI1 SS)
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| 11
+| colspan="1" | ~11
+| colspan="1" | PA16
+| class="highlight-yellow" colspan="1" | ~11 (SPI1 MOSI)
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| 12
+| colspan="1" | ~12
+| colspan="1" | PA19
+| class="highlight-yellow" colspan="1" | ~12 (SPI1 MISO)
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+| 13
+| colspan="1" | ~13 / LED
+| colspan="1" | PA17
+| class="highlight-yellow" colspan="1" | ~13 (SPI1 SCK)
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| colspan="1" |
+|-
+! colspan="1" |
+! colspan="1" | Analog Connector
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| 14
+| colspan="1" | A0
+| colspan="1" | PA02
+| colspan="1" | A0
+| class="highlight-red" colspan="1" | 3.3V only
+| rowspan="6" |
+<span><font color="rgb(255,0,0)">Beware of using with some Arduino 5V shields</font></span><br /><span><font color="rgb(255,0,0)">Connecting higher analog voltage than 3.3V will damage the CPU</font></span>
+|-
+| 15
+| colspan="1" | A1
+| colspan="1" | PB08
+| colspan="1" | A1
+| class="highlight-red" colspan="1" | 3.3V only
+|-
+| 16
+| colspan="1" | A2
+| colspan="1" | PB09
+| colspan="1" | A2
+| class="highlight-red" colspan="1" | 3.3V only
+|-
+| 17
+| colspan="1" | A3
+| colspan="1" | PA04
+| colspan="1" | A3
+| class="highlight-red" colspan="1" | 3.3V only
+|-
+| 18
+| colspan="1" | A4
+| colspan="1" | PA05
+| colspan="1" | A4
+| class="highlight-red" colspan="1" | 3.3V only
+|-
+| 19
+| colspan="1" | A5
+| colspan="1" | PB02
+| class="highlight-yellow" colspan="1" | BATTERY VOLTAGE SENSE
+| class="highlight-red" colspan="1" | 3.3V only
+|-
+!
+! colspan="1" | I2C
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| colspan="1" | 20
+| colspan="1" | SDA
+| colspan="1" | PA22
+| class="highlight-yellow" colspan="1" | SDA
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+| rowspan="2" | Occupied I2C addresses:<br />Temp/Humidity: 0x40<br />Crypto: 0x60<br />Accelerometer: 0x28
+|-
+| colspan="1" | 21
+| colspan="1" | SCL
+| colspan="1" | PA23
+| class="highlight-yellow" colspan="1" | SCL
+| class="highlight-green" colspan="1" | 3.3V (5V tolerant)
+|-
+! colspan="1" |
+! colspan="1" | SPI (Legacy ICSP)
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| colspan="1" | 22
+| colspan="1" | 1 / MISO
+| colspan="1" | PA12
+| class="highlight-yellow" colspan="1" | RADIO_MISO
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" | To be able to use this pin as I/O desolder R61. Can be shared with other SPI peripherals using different CS.
+|-
+| colspan="1" |
+| colspan="1" | 2 / 5V0
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+|-
+| colspan="1" | 23
+| colspan="1" | 3 / MOSI
+| colspan="1" | PB10
+| class="highlight-yellow" colspan="1" | RADIO_MOSI
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" | To be able to use this pin as I/O desolder R60. Can be shared with other SPI peripherals using different CS.
+|-
+| colspan="1" | 24
+| colspan="1" | 4 / SCK
+| colspan="1" | PB11
+| class="highlight-yellow" colspan="1" | RADIO_SCK
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" | To be able to use this pin as I/O desolder R62. Can be shared with other SPI peripherals using different CS.
+|-
+| colspan="1" |
+| colspan="1" | 5 / RESET
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+|-
+| colspan="1" |
+| colspan="1" | 6 / GND
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+| colspan="1" |
+|-
+! colspan="1" |
+! colspan="1" | LEDs
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| colspan="1" | 25
+| colspan="1" |
+| colspan="1" | PB03
+| class="highlight-yellow" colspan="1" | LED2
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 26
+| colspan="1" |
+| colspan="1" | PA27
+| class="highlight-yellow" colspan="1" | LED1
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+! colspan="1" |
+! colspan="1" | USB
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| colspan="1" | 27
+| colspan="1" | USB_HOST_ENABLE
+| colspan="1" | PA28
+| class="confluenceTdhighlight-yellow" colspan="1" | USB_HOST_ENABLE
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 28
+| colspan="1" | USB_NEGATIVE
+| colspan="1" | PA24
+| class="confluenceTdhighlight-yellow" colspan="1" | USB_NEGATIVE
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 29
+| colspan="1" | USB_POSITIVE
+| colspan="1" | PA25
+| class="confluenceTdhighlight-yellow" colspan="1" | USB_POSITIVE
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+! colspan="1" |
+! colspan="1" | Other
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+! colspan="1" |
+|-
+| colspan="1" | 30
+| colspan="1" |
+EDBG_UART TX
+| colspan="1" | PB22
+| class="highlight-yellow" colspan="1" | BUTTON SW3
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 31
+| colspan="1" |
+EDBG_UART RX
+| colspan="1" | PB23
+| class="highlight-yellow" colspan="1" | BUTTON SW5
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 32
+| colspan="1" | EDBG_SDA
+| colspan="1" | PA22
+| colspan="1" | PIN 20
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 33
+| colspan="1" |
+EDBG_SCL
+| colspan="1" | PA23
+| colspan="1" | PIN 21
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 34
+| colspan="1" | EDBG_MISO
+| colspan="1" | PA19
+| colspan="1" | PIN 12
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 35
+| colspan="1" |
+EDBG_MOSI
+| colspan="1" | PA16
+| colspan="1" | PIN 11
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 36
+| colspan="1" |
+EDBG_SS
+| colspan="1" | PA18
+| colspan="1" | PIN 10
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 37
+| colspan="1" | EDBG_SCK
+| colspan="1" | PA17
+| colspan="1" | PIN 13
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 38
+| colspan="1" | EDBG_GPIO0
+| colspan="1" | PA13
+| class="highlight-yellow" colspan="1" | SUBSYSTEM POWER ENABLE
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 39
+| colspan="1" | EDBG_GPIO1
+| colspan="1" | PA21
+| colspan="1" | PIN 7
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 40
+| colspan="1" | EDBG_GPIO2
+| colspan="1" | PA06
+| colspan="1" | PIN 8
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 41
+| colspan="1" | EDBG_GPIO3
+| colspan="1" | PA07
+| colspan="1" | PIN 9
+| colspan="1" | N/A
+| colspan="1" |
+|-
+| colspan="1" | 42
+| colspan="1" | AREF
+| colspan="1" | PA02
+| colspan="1" | AREF
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|-
+| colspan="1" | 43
+| colspan="1" | DAC output A0
+| colspan="1" | PA02
+| colspan="1" | DAC output A0
+| class="highlight-red" colspan="1" | 3.3V only
+| colspan="1" |
+|}
